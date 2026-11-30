@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Maze Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: #222;
+      color: white;
+    }
+
+    #maze {
+      display: grid;
+      grid-template-columns: repeat(7, 45px);
+      gap: 3px;
+      justify-content: center;
+      margin: 20px;
+    }
+
+    .cell {
+      width: 45px;
+      height: 45px;
+      background: white;
+    }
+
+    .wall { background: #333; }
+    .player { background: limegreen; }
+    .exit { background: gold; }
+  </style>
+</head>
+<body>
+
+<h1>🎮 Simple Maze Game</h1>
+<p>Use arrow keys to move!</p>
+
+<div id="maze"></div>
+<h2 id="message"></h2>
+
+<script>
+const map = [
+  "1111111",
+  "1000001",
+  "1011101",
+  "1000101",
+  "1110101",
+  "1000001",
+  "1111111"
+];
+
+let player = { x: 1, y: 1 };
+const exit = { x: 5, y: 5 };
+
+function draw() {
+  const maze = document.getElementById("maze");
+  maze.innerHTML = "";
+
+  map.forEach((row, y) => {
+    [...row].forEach((cell, x) => {
+      const div = document.createElement("div");
+      div.className = "cell";
+
+      if (cell === "1") div.classList.add("wall");
+      if (x === player.x && y === player.y)
+        div.classList.add("player");
+      if (x === exit.x && y === exit.y)
+        div.classList.add("exit");
+
+      maze.appendChild(div);
+    });
+  });
+}
+
+document.addEventListener("keydown", e => {
+  let x = player.x;
+  let y = player.y;
+
+  if (e.key === "ArrowUp") y--;
+  if (e.key === "ArrowDown") y++;
+  if (e.key === "ArrowLeft") x--;
+  if (e.key === "ArrowRight") x++;
+
+  if (map[y] && map[y][x] === "0") {
+    player.x = x;
+    player.y = y;
+  }
+
+  if (player.x === exit.x && player.y === exit.y) {
+    document.getElementById("message").innerText =
+      "🎉 YOU WIN!";
+  }
+
+  draw();
+});
+
+draw();
+</script>
+
+</body>
+</html>
